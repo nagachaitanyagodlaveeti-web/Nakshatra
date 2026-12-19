@@ -18,7 +18,9 @@
       "infoPlist": {
         "NSSpeechRecognitionUsageDescription": "NAKSHATRA needs speech recognition to listen to your commands.",
         "NSMicrophoneUsageDescription": "NAKSHATRA needs microphone access to hear your voice.",
-        "UIBackgroundModes": ["audio"]
+        "UIBackgroundModes": [
+          "audio"
+        ]
       }
     },
     "android": {
@@ -37,6 +39,10 @@
       "favicon": "./assets/favicon.png",
       "bundler": "metro"
     },
-    "extra": {}
+    "extra": {
+      "eas": {
+        "projectId": "4633e3dc-d67f-424f-b2da-1267e006c028"
+      }
+    }
   }
 }
