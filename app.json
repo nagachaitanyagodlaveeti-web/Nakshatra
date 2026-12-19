@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "NAKSHATRA",
+    "slug": "nakshatra",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#000000",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#000000"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.nakshatra.app",
+      "infoPlist": {
+        "NSSpeechRecognitionUsageDescription": "NAKSHATRA needs speech recognition to listen to your commands.",
+        "NSMicrophoneUsageDescription": "NAKSHATRA needs microphone access to hear your voice.",
+        "UIBackgroundModes": ["audio"]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#000000"
+      },
+      "package": "com.nakshatra.app",
+      "permissions": [
+        "RECORD_AUDIO",
+        "FOREGROUND_SERVICE",
+        "RECEIVE_BOOT_COMPLETED"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      [
+        "expo-av",
+        {
+          "microphonePermission": "NAKSHATRA needs microphone access to hear your voice commands."
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "nakshatra-voice-assistant"
+      }
+    }
+  }
+}
