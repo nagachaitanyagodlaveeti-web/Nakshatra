@@ -1,12 +1,8 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   View, Text, StyleSheet, TouchableOpacity, Dimensions,
-  ScrollView, Platform, StatusBar,
+  ScrollView, Platform, StatusBar, Animated, Easing,
 } from 'react-native';
-import Animated, {
-  useSharedValue, useAnimatedStyle,
-  withTiming, withRepeat, withSequence, Easing,
-} from 'react-native-reanimated';
 import { LinearGradient } from 'expo-linear-gradient';
 import { colors, fonts, spacing, borderRadius } from '../utils/theme';
 import { useApp } from '../context/AppContext';
@@ -35,7 +31,7 @@ export default function HomeScreen({ navigation }) {
   const [wakeWordDetected, setWakeWordDetected] = useState(false);
   const scrollRef = useRef(null);
 
-  const micScale = useSharedValue(1);
+  const micScale = useRef(new Animated.Value(1)).current;
   const statusOpacity = useSharedValue(1);
 
   useEffect(() => {
@@ -55,14 +51,14 @@ export default function HomeScreen({ navigation }) {
 
   useEffect(() => {
     if (isListening) {
-      micScale.value = withRepeat(
-        withSequence(
-          withTiming(1.15, { duration: 500 }),
-          withTiming(1.0, { duration: 500 })
-        ), -1, false
-      );
+      Animated.loop(
+        Animated.sequence([
+          Animated.timing(micScale, { toValue: 1.15, duration: 500, useNativeDriver: true }),
+          Animated.timing(micScale, { toValue: 1.0, duration: 500, useNativeDriver: true }),
+        ])
+      ).start();
     } else {
-      micScale.value = withTiming(1, { duration: 300 });
+      Animated.timing(micScale, { toValue: 1, duration: 300, useNativeDriver: true }).start();
     }
   }, [isListening]);
 
@@ -161,9 +157,7 @@ export default function HomeScreen({ navigation }) {
     }
   };
 
-  const micStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: micScale.value }],
-  }));
+  const micStyle = { transform: [{ scale: micScale }] };
 
   return (
     <View style={styles.container}>

@@ -1,11 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import {
   View, Text, StyleSheet, TextInput, TouchableOpacity,
-  FlatList, KeyboardAvoidingView, Platform, StatusBar,
+  FlatList, KeyboardAvoidingView, Platform, StatusBar, Animated,
 } from 'react-native';
-import Animated, {
-  useSharedValue, useAnimatedStyle, withTiming, withRepeat, withSequence,
-} from 'react-native-reanimated';
 import { LinearGradient } from 'expo-linear-gradient';
 import { colors, fonts, spacing, borderRadius } from '../utils/theme';
 import { useApp } from '../context/AppContext';
@@ -14,25 +11,30 @@ import VoiceService from '../services/VoiceService';
 import HolographicRing from '../components/HolographicRing';
 
 const TypingDots = () => {
-  const dot1 = useSharedValue(0.3);
-  const dot2 = useSharedValue(0.3);
-  const dot3 = useSharedValue(0.3);
+  const dot1 = useRef(new Animated.Value(0.3)).current;
+  const dot2 = useRef(new Animated.Value(0.3)).current;
+  const dot3 = useRef(new Animated.Value(0.3)).current;
 
   useEffect(() => {
-    dot1.value = withRepeat(withSequence(withTiming(1, { duration: 400 }), withTiming(0.3, { duration: 400 })), -1);
-    setTimeout(() => dot2.value = withRepeat(withSequence(withTiming(1, { duration: 400 }), withTiming(0.3, { duration: 400 })), -1), 150);
-    setTimeout(() => dot3.value = withRepeat(withSequence(withTiming(1, { duration: 400 }), withTiming(0.3, { duration: 400 })), -1), 300);
+    const animate = (dot, delay) => {
+      Animated.loop(
+        Animated.sequence([
+          Animated.delay(delay),
+          Animated.timing(dot, { toValue: 1, duration: 400, useNativeDriver: true }),
+          Animated.timing(dot, { toValue: 0.3, duration: 400, useNativeDriver: true }),
+        ])
+      ).start();
+    };
+    animate(dot1, 0);
+    animate(dot2, 150);
+    animate(dot3, 300);
   }, []);
-
-  const d1Style = useAnimatedStyle(() => ({ opacity: dot1.value }));
-  const d2Style = useAnimatedStyle(() => ({ opacity: dot2.value }));
-  const d3Style = useAnimatedStyle(() => ({ opacity: dot3.value }));
 
   return (
     <View style={typingStyles.container}>
-      <Animated.View style={[typingStyles.dot, d1Style]} />
-      <Animated.View style={[typingStyles.dot, d2Style]} />
-      <Animated.View style={[typingStyles.dot, d3Style]} />
+      <Animated.View style={[typingStyles.dot, { opacity: dot1 }]} />
+      <Animated.View style={[typingStyles.dot, { opacity: dot2 }]} />
+      <Animated.View style={[typingStyles.dot, { opacity: dot3 }]} />
     </View>
   );
 };
@@ -44,25 +46,24 @@ const typingStyles = StyleSheet.create({
 
 const MessageBubble = ({ message }) => {
   const isUser = message.role === 'user';
-  const opacity = useSharedValue(0);
-  const translateY = useSharedValue(10);
+  const opacity = useRef(new Animated.Value(0)).current;
+  const translateY = useRef(new Animated.Value(10)).current;
 
   useEffect(() => {
-    opacity.value = withTiming(1, { duration: 300 });
-    translateY.value = withTiming(0, { duration: 300 });
+    Animated.parallel([
+      Animated.timing(opacity, { toValue: 1, duration: 300, useNativeDriver: true }),
+      Animated.timing(translateY, { toValue: 0, duration: 300, useNativeDriver: true }),
+    ]).start();
   }, []);
 
-  const style = useAnimatedStyle(() => ({
-    opacity: opacity.value,
-    transform: [{ translateY: translateY.value }],
-  }));
+  const animStyle = { opacity, transform: [{ translateY }] };
 
   const time = message.timestamp
     ? new Date(message.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     : '';
 
   return (
-    <Animated.View style={[styles.msgRow, isUser ? styles.msgRowUser : styles.msgRowBot, style]}>
+    <Animated.View style={[styles.msgRow, isUser ? styles.msgRowUser : styles.msgRowBot, animStyle]}>
       {!isUser && (
         <View style={styles.avatar}>
           <Text style={styles.avatarText}>N</Text>
