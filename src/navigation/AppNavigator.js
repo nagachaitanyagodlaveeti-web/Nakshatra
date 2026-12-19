@@ -16,12 +16,12 @@ const Stack = createNativeStackNavigator();
 const navigationTheme = {
   dark: true,
   colors: {
-    primary: colors.primary,
-    background: colors.background,
-    card: colors.backgroundDark,
-    text: colors.textPrimary,
-    border: colors.border,
-    notification: colors.accent,
+    primary: '#00B4D8',
+    background: '#000000',
+    card: '#050510',
+    text: '#FFFFFF',
+    border: 'rgba(0, 180, 216, 0.3)',
+    notification: '#00F5FF',
   },
 };
 

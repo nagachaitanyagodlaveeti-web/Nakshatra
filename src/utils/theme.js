@@ -1,5 +1,6 @@
 // NAKSHATRA Theme - Light Blue & Black
-export const colors = {
+
+const colors = {
   // Primary
   primary: '#00B4D8',
   primaryLight: '#48CAE4',
@@ -43,7 +44,7 @@ export const colors = {
   borderLight: 'rgba(0, 245, 255, 0.5)',
 };
 
-export const fonts = {
+const fonts = {
   regular: 'System',
   sizes: {
     xs: 11,
@@ -56,7 +57,7 @@ export const fonts = {
   },
 };
 
-export const spacing = {
+const spacing = {
   xs: 4,
   sm: 8,
   md: 16,
@@ -65,10 +66,12 @@ export const spacing = {
   xxl: 48,
 };
 
-export const borderRadius = {
+const borderRadius = {
   sm: 8,
   md: 12,
   lg: 20,
   xl: 32,
   full: 999,
 };
+
+module.exports = { colors, fonts, spacing, borderRadius };
