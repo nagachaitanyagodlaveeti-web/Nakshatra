@@ -37,10 +37,6 @@
       "favicon": "./assets/favicon.png",
       "bundler": "metro"
     },
-    "extra": {
-      "eas": {
-        "projectId": "nakshatra-voice-assistant"
-      }
-    }
+    "extra": {}
   }
 }
