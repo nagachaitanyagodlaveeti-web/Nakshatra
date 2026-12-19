@@ -23,6 +23,12 @@ const navigationTheme = {
     border: 'rgba(0, 180, 216, 0.3)',
     notification: '#00F5FF',
   },
+  fonts: {
+    regular: { fontFamily: 'System', fontWeight: '400' },
+    medium: { fontFamily: 'System', fontWeight: '500' },
+    bold: { fontFamily: 'System', fontWeight: '700' },
+    heavy: { fontFamily: 'System', fontWeight: '900' },
+  },
 };
 
 export default function AppNavigator() {
