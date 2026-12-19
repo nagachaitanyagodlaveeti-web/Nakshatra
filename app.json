@@ -38,12 +38,7 @@
       "bundler": "metro"
     },
     "plugins": [
-      [
-        "expo-av",
-        {
-          "microphonePermission": "NAKSHATRA needs microphone access to hear your voice commands."
-        }
-      ]
+      "expo-av"
     ],
     "extra": {
       "eas": {
