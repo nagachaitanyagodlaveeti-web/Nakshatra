@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
-import { createStackNavigator } from '@react-navigation/stack';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useApp } from '../context/AppContext';
 import { View, ActivityIndicator } from 'react-native';
 import { colors } from '../utils/theme';
@@ -11,7 +11,7 @@ import HomeScreen from '../screens/HomeScreen';
 import ChatScreen from '../screens/ChatScreen';
 import SettingsScreen from '../screens/SettingsScreen';
 
-const Stack = createStackNavigator();
+const Stack = createNativeStackNavigator();
 
 const navigationTheme = {
   dark: true,
@@ -48,21 +48,8 @@ export default function AppNavigator() {
         initialRouteName={getInitialRoute()}
         screenOptions={{
           headerShown: false,
-          cardStyle: { backgroundColor: colors.background },
-          animationEnabled: true,
-          cardStyleInterpolator: ({ current, layouts }) => ({
-            cardStyle: {
-              opacity: current.progress,
-              transform: [
-                {
-                  translateX: current.progress.interpolate({
-                    inputRange: [0, 1],
-                    outputRange: [layouts.screen.width * 0.1, 0],
-                  }),
-                },
-              ],
-            },
-          }),
+          contentStyle: { backgroundColor: colors.background },
+          animation: 'fade',
         }}
       >
         <Stack.Screen name="Login" component={LoginScreen} />
